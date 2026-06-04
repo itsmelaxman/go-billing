@@ -1,0 +1,1021 @@
+openapi: 3.0.3
+info:
+  title: Billing API
+  description: |
+    A thread-safe REST billing API for managing customers, plans, subscriptions,
+    invoices, payments, and refunds. Built with Go's standard library.
+  version: 1.0.0
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /customers:
+    get:
+      summary: List all customers
+      tags: [Customers]
+      responses:
+        '200':
+          description: A list of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+    post:
+      summary: Create a customer
+      tags: [Customers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerCreate'
+      responses:
+        '201':
+          description: Customer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+
+  /customers/{id}:
+    get:
+      summary: Get a single customer
+      tags: [Customers]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Customer not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+    put:
+      summary: Update a customer
+      tags: [Customers]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerUpdate'
+      responses:
+        '200':
+          description: Customer updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Customer not found
+    delete:
+      summary: Delete a customer
+      tags: [Customers]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Customer deleted successfully
+        '404':
+          description: Customer not found
+
+  /plans:
+    get:
+      summary: List all plans
+      tags: [Plans]
+      responses:
+        '200':
+          description: A list of plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+    post:
+      summary: Create a plan
+      tags: [Plans]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanCreate'
+      responses:
+        '201':
+          description: Plan created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+
+  /plans/{id}:
+    get:
+      summary: Get a single plan
+      tags: [Plans]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Plan found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '404':
+          description: Plan not found
+    put:
+      summary: Update a plan
+      tags: [Plans]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanUpdate'
+      responses:
+        '200':
+          description: Plan updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '404':
+          description: Plan not found
+    delete:
+      summary: Delete a plan
+      tags: [Plans]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Plan deleted successfully
+        '404':
+          description: Plan not found
+
+  /subscriptions:
+    get:
+      summary: List all subscriptions
+      tags: [Subscriptions]
+      responses:
+        '200':
+          description: A list of subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subscription'
+    post:
+      summary: Create a subscription
+      tags: [Subscriptions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCreate'
+      responses:
+        '201':
+          description: Subscription created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+
+  /subscriptions/{id}:
+    get:
+      summary: Get a single subscription
+      tags: [Subscriptions]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Subscription found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '404':
+          description: Subscription not found
+    put:
+      summary: Update a subscription
+      tags: [Subscriptions]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionUpdate'
+      responses:
+        '200':
+          description: Subscription updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '404':
+          description: Subscription not found
+    delete:
+      summary: Delete a subscription
+      tags: [Subscriptions]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Subscription deleted successfully
+        '404':
+          description: Subscription not found
+
+  /invoices:
+    get:
+      summary: List all invoices
+      tags: [Invoices]
+      responses:
+        '200':
+          description: A list of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invoice'
+    post:
+      summary: Create an invoice
+      tags: [Invoices]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceCreate'
+      responses:
+        '201':
+          description: Invoice created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+
+  /invoices/{id}:
+    get:
+      summary: Get a single invoice
+      tags: [Invoices]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Invoice found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found
+    put:
+      summary: Update an invoice
+      tags: [Invoices]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceUpdate'
+      responses:
+        '200':
+          description: Invoice updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found
+    delete:
+      summary: Delete an invoice
+      tags: [Invoices]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Invoice deleted successfully
+        '404':
+          description: Invoice not found
+
+  /payments:
+    get:
+      summary: List all payments
+      tags: [Payments]
+      responses:
+        '200':
+          description: A list of payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+    post:
+      summary: Create a payment
+      tags: [Payments]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentCreate'
+      responses:
+        '201':
+          description: Payment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+
+  /payments/{id}:
+    get:
+      summary: Get a single payment
+      tags: [Payments]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Payment found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '404':
+          description: Payment not found
+    put:
+      summary: Update a payment
+      tags: [Payments]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentUpdate'
+      responses:
+        '200':
+          description: Payment updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '404':
+          description: Payment not found
+    delete:
+      summary: Delete a payment
+      tags: [Payments]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Payment deleted successfully
+        '404':
+          description: Payment not found
+
+  /refunds:
+    get:
+      summary: List all refunds
+      tags: [Refunds]
+      responses:
+        '200':
+          description: A list of refunds
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Refund'
+    post:
+      summary: Create a refund
+      tags: [Refunds]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundCreate'
+      responses:
+        '201':
+          description: Refund created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+
+  /refunds/{id}:
+    get:
+      summary: Get a single refund
+      tags: [Refunds]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Refund found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '404':
+          description: Refund not found
+    put:
+      summary: Update a refund
+      tags: [Refunds]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundUpdate'
+      responses:
+        '200':
+          description: Refund updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '404':
+          description: Refund not found
+    delete:
+      summary: Delete a refund
+      tags: [Refunds]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Refund deleted successfully
+        '404':
+          description: Refund not found
+
+components:
+  schemas:
+    Customer:
+      type: object
+      required: [id, name, email, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CustomerCreate:
+      type: object
+      required: [name, email]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    CustomerUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    Plan:
+      type: object
+      required: [id, name, interval, amount, currency, active, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        interval:
+          type: string
+          enum: [daily, weekly, monthly, yearly]
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        description:
+          type: string
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    PlanCreate:
+      type: object
+      required: [name, interval, amount, currency]
+      properties:
+        name:
+          type: string
+        interval:
+          type: string
+          enum: [daily, weekly, monthly, yearly]
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        description:
+          type: string
+
+    PlanUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        interval:
+          type: string
+          enum: [daily, weekly, monthly, yearly]
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        description:
+          type: string
+        active:
+          type: boolean
+
+    Subscription:
+      type: object
+      required: [id, customer_id, plan_id, status, current_period_start, current_period_end, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        customer_id:
+          type: string
+        plan_id:
+          type: string
+        status:
+          type: string
+          enum: [active, canceled, past_due, unpaid, incomplete]
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        canceled_at:
+          type: string
+          format: date-time
+          nullable: true
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    SubscriptionCreate:
+      type: object
+      required: [customer_id, plan_id, status]
+      properties:
+        customer_id:
+          type: string
+        plan_id:
+          type: string
+        status:
+          type: string
+          enum: [active, canceled, past_due, unpaid, incomplete]
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        canceled_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    SubscriptionUpdate:
+      type: object
+      properties:
+        customer_id:
+          type: string
+        plan_id:
+          type: string
+        status:
+          type: string
+          enum: [active, canceled, past_due, unpaid, incomplete]
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        canceled_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    Invoice:
+      type: object
+      required: [id, customer_id, subscription_id, amount_due, amount_paid, currency, status, period_start, period_end, due_date, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        customer_id:
+          type: string
+        subscription_id:
+          type: string
+        amount_due:
+          type: integer
+          format: int64
+        amount_paid:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [draft, open, paid, void, uncollectible]
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        due_date:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    InvoiceCreate:
+      type: object
+      required: [customer_id, subscription_id, amount_due, amount_paid, currency, status, period_start, period_end, due_date]
+      properties:
+        customer_id:
+          type: string
+        subscription_id:
+          type: string
+        amount_due:
+          type: integer
+          format: int64
+        amount_paid:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [draft, open, paid, void, uncollectible]
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        due_date:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    InvoiceUpdate:
+      type: object
+      properties:
+        customer_id:
+          type: string
+        subscription_id:
+          type: string
+        amount_due:
+          type: integer
+          format: int64
+        amount_paid:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [draft, open, paid, void, uncollectible]
+        period_start:
+          type: string
+          format: date-time
+        period_end:
+          type: string
+          format: date-time
+        due_date:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    Payment:
+      type: object
+      required: [id, invoice_id, customer_id, amount, currency, status, payment_method, paid_at, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed]
+        payment_method:
+          type: string
+        paid_at:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    PaymentCreate:
+      type: object
+      required: [invoice_id, customer_id, amount, currency, status, payment_method]
+      properties:
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed]
+        payment_method:
+          type: string
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    PaymentUpdate:
+      type: object
+      properties:
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed]
+        payment_method:
+          type: string
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    Refund:
+      type: object
+      required: [id, payment_id, invoice_id, customer_id, amount, currency, status, created_at, updated_at]
+      properties:
+        id:
+          type: string
+        payment_id:
+          type: string
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed, canceled]
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    RefundCreate:
+      type: object
+      required: [payment_id, invoice_id, customer_id, amount, currency, status]
+      properties:
+        payment_id:
+          type: string
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed, canceled]
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    RefundUpdate:
+      type: object
+      properties:
+        payment_id:
+          type: string
+        invoice_id:
+          type: string
+        customer_id:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        currency:
+          type: string
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, pending, failed, canceled]
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
