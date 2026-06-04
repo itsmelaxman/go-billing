@@ -1,4 +1,4 @@
-# byaparmate/billing
+# Billing
 
 A thread-safe, zero-dependency (outside stdlib) REST billing API for Go. Built for open-source, self-hosted billing — fine-grained control over customers, plans, subscriptions, invoices, payments, and refunds.
 
